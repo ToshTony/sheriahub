@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SheriaHub | Kenya’s Digital Legal Companion</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --primary-navy: #0A192F;
+            --secondary-navy: #112240;
+            --accent-gold: #D4AF37;
+            --accent-gold-hover: #b5952f;
+            --bg-white: #FFFFFF;
+            --bg-grey: #F7F9FC;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --text-light: #F8FAFC;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+            --shadow-md: 0 10px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 20px 40px rgba(0,0,0,0.12);
+            --border-radius: 8px;
+        }
+
+        /* --- RESET & BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--primary-navy);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img, svg {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- LAYOUT UTILITIES --- */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-light { background-color: var(--bg-white); }
+        .section-grey { background-color: var(--bg-grey); }
+        .section-dark { 
+            background-color: var(--primary-navy); 
+            color: var(--text-light);
+        }
+        .section-dark h2 { color: var(--bg-white); }
+
+        .text-center { text-align: center; }
+        
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .section-dark .section-header p { color: #94A3B8; }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.875rem 1.75rem;
+            font-weight: 500;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border: 2px solid transparent;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-gold);
+            color: var(--primary-navy);
+            border-color: var(--accent-gold);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-gold-hover);
+            border-color: var(--accent-gold-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--bg-white);
+            border-color: var(--bg-white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--bg-white);
+            color: var(--primary-navy);
+            transform: translateY(-2px);
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            background: transparent;
+            padding: 1.5rem 0;
+        }
+
+        header.scrolled {
+            background-color: var(--bg-white);
+            box-shadow: var(--shadow-sm);
+            padding: 1rem 0;
+        }
+
+        header.scrolled .logo, header.scrolled .nav-links a {
+            color: var(--primary-navy);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--bg-white);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .logo svg { width: 24px; height: 24px; fill: currentColor; }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--bg-white);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover { color: var(--accent-gold); }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--bg-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        header.scrolled .mobile-toggle { color: var(--primary-navy); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background-color: var(--primary-navy);
+            color: var(--bg-white);
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        /* Subtle abstract legal background */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+                        radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.03) 0%, transparent 40%);
+            z-index: 1;
+        }
+
+        .hero-bg-svg {
+            position: absolute;
+            right: -5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 600px;
+            opacity: 0.05;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            color: var(--bg-white);
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #CBD5E1;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* --- PROBLEM SECTION --- */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-white);
+            padding: 2.5rem 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+            border-top: 4px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-top-color: var(--accent-gold);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--bg-grey);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary-navy);
+        }
+
+        .card-icon svg { width: 24px; height: 24px; }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- HOW IT WORKS --- */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            position: relative;
+        }
+
+        .step-item {
+            text-align: center;
+            position: relative;
+            padding: 1rem;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-gold);
+            color: var(--primary-navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .step-item h3 { margin-bottom: 0.5rem; font-size: 1.2rem; }
+        .step-item p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* --- CATEGORIES SECTION --- */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .cat-card {
+            background: var(--bg-white);
+            border: 1px solid #E2E8F0;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .cat-card:hover {
+            border-color: var(--accent-gold);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+
+        .cat-icon {
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--accent-gold);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cat-icon svg { width: 28px; height: 28px; }
+
+        .cat-content h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .cat-content p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; }
+        
+        .cat-link {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-navy);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .cat-card:hover .cat-link { color: var(--accent-gold); }
+
+        /* --- TRUST SECTION --- */
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .trust-item h4 { margin-top: 1rem; margin-bottom: 0.5rem; color: var(--bg-white); }
+        .trust-item p { color: #94A3B8; font-size: 0.9rem; }
+        .trust-item svg { margin: 0 auto; fill: var(--accent-gold); width: 40px; height: 40px;}
+
+        /* --- PRICING SECTION --- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        .pricing-card {
+            background: var(--bg-white);
+            border: 1px solid #E2E8F0;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-smooth);
+        }
+
+        .pricing-card:hover { box-shadow: var(--shadow-lg); }
+
+        .pricing-card.popular {
+            border: 2px solid var(--accent-gold);
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-gold);
+            color: var(--primary-navy);
+            padding: 0.25rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .pricing-header {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #E2E8F0;
+            padding-bottom: 1.5rem;
+        }
+
+        .pricing-header h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+        .price { font-size: 2rem; font-weight: 700; color: var(--primary-navy); font-family: 'Playfair Display', serif;}
+        .price span { font-size: 1rem; color: var(--text-muted); font-family: 'Inter', sans-serif; font-weight: 400;}
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .pricing-features li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        .pricing-features svg {
+            width: 20px;
+            height: 20px;
+            color: var(--accent-gold);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .pricing-card .btn { width: 100%; }
+
+        /* --- CTA SECTION --- */
+        .cta-section {
+            background-color: var(--bg-grey);
+            text-align: center;
+        }
+        .cta-box {
+            background: var(--primary-navy);
+            padding: 4rem 2rem;
+            border-radius: var(--border-radius);
+            color: var(--bg-white);
+            box-shadow: var(--shadow-lg);
+        }
+        .cta-box h2 { color: var(--bg-white); font-size: 2.5rem; margin-bottom: 1rem; }
+        .cta-box p { font-size: 1.125rem; color: #CBD5E1; margin-bottom: 2rem; }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--secondary-navy);
+            color: var(--bg-white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand .logo { margin-bottom: 1rem; font-size: 1.8rem; }
+        .footer-brand p { color: #94A3B8; font-size: 0.95rem; max-width: 300px; }
+
+        .footer-col h4 {
+            color: var(--bg-white);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links li { margin-bottom: 0.75rem; }
+        .footer-links a { color: #94A3B8; font-size: 0.95rem; }
+        .footer-links a:hover { color: var(--accent-gold); }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #94A3B8;
+            font-size: 0.85rem;
+        }
+
+        /* --- ANIMATIONS (Scroll Observer) --- */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered delay for grid items */
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3rem; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-white);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: var(--shadow-md);
+                gap: 1.5rem;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-10px);
+                transition: var(--transition-smooth);
+            }
+
+            .nav-links.active {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+            .nav-links a { color: var(--primary-navy); font-size: 1.1rem; }
+            .nav-links .btn { width: 100%; text-align: center; }
+            
+            .mobile-toggle { display: block; }
+            
+            header { background: var(--bg-white); padding: 1rem 0; box-shadow: var(--shadow-sm);}
+            .logo, .mobile-toggle { color: var(--primary-navy); }
+
+            .hero h1 { font-size: 2.5rem; }
+            .hero-btns { flex-direction: column; }
+            .hero-bg-svg { display: none; }
+            
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem;}
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5l-6.5-3.25L12 3.5l6.5 2.75L12 9.5zm-8 2.5v7c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-7l-8 4-8-4z"/>
+                </svg>
+                SheriaHub
+            </a>
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation">
+                ☰
+            </button>
+            <nav class="nav-links" id="nav-links">
+                <a href="#problem">The Issue</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#services">Legal Areas</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#cta" class="btn btn-primary" style="color:var(--primary-navy)">Get Started</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <svg class="hero-bg-svg" viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 10 L50 90 M20 30 L80 30 M30 30 L20 60 L40 60 Z M70 30 L60 60 L80 60 Z" stroke="white" stroke-width="2" fill="none"/>
+        </svg>
+
+        <div class="container">
+            <div class="hero-content fade-up">
+                <h1>Understand Your Rights.<br>Navigate the Law with Confidence.</h1>
+                <p>Kenya’s Digital Legal Companion. We bridge the gap between ordinary Kenyans and the justice system with structured guidance, document generation, and direct access to verified Advocates.</p>
+                <div class="hero-btns">
+                    <a href="#services" class="btn btn-primary">Get Legal Guidance</a>
+                    <a href="#trust" class="btn btn-outline">Find a Verified Lawyer</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-grey" id="problem">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <h2>Why Legal Access is Broken</h2>
+                <p>Navigating the Kenyan legal system shouldn't require a law degree. We eliminate the barriers that keep justice out of reach.</p>
+            </div>
+            
+            <div class="grid-cards">
+                <div class="card fade-up delay-1">
+                    <div class="card-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                    </div>
+                    <h3>Complex Terminology</h3>
+                    <p>Legal jargon creates a wall between citizens and their rights. We translate complex law into plain, actionable English and Swahili.</p>
+                </div>
+                <div class="card fade-up delay-2">
+                    <div class="card-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3>Slow Procedures</h3>
+                    <p>Not knowing the correct procedural steps leads to endless court delays. Our guided pathways keep your case moving forward.</p>
+                </div>
+                <div class="card fade-up delay-3">
+                    <div class="card-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3>Cost Uncertainty</h3>
+                    <p>Fear of hidden lawyer fees prevents many from seeking help. We provide transparent, upfront pricing for documents and consultations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-light" id="how-it-works">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <h2>Your Journey to Resolution</h2>
+                <p>A streamlined, interactive approach to handling your legal matters online.</p>
+            </div>
+
+            <div class="steps-container">
+                <div class="step-item fade-up delay-1">
+                    <div class="step-number">1</div>
+                    <h3>Select Issue</h3>
+                    <p>Choose your specific legal category from our comprehensive directory.</p>
+                </div>
+                <div class="step-item fade-up delay-2">
+                    <div class="step-number">2</div>
+                    <h3>Guided Pathway</h3>
+                    <p>Answer simple questions to receive a tailored legal roadmap for your situation.</p>
+                </div>
+                <div class="step-item fade-up delay-3">
+                    <div class="step-number">3</div>
+                    <h3>Auto-Draft Docs</h3>
+                    <p>Generate legally sound, court-ready documents formatted for Kenyan law.</p>
+                </div>
+                <div class="step-item fade-up delay-4">
+                    <div class="step-number">4</div>
+                    <h3>Hire an Advocate</h3>
+                    <p>Connect instantly with a vetted Kenyan lawyer for representation or review.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-grey" id="services">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2>Areas of Law We Cover</h2>
+                <p>From personal matters to business compliance, navigate the legal landscape securely.</p>
+            </div>
+
+            <div class="category-grid">
+                <div class="cat-card fade-up delay-1">
+                    <div class="cat-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    </div>
+                    <div class="cat-content">
+                        <h3>Divorce & Family Law</h3>
+                        <p>Custody agreements, separation processes, child support, and matrimonial property.</p>
+                        <span class="cat-link">Explore Pathway →</span>
+                    </div>
+                </div>
+                <div class="cat-card fade-up delay-2">
+                    <div class="cat-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    </div>
+                    <div class="cat-content">
+                        <h3>Land & Property</h3>
+                        <p>Title deed searches, boundary disputes, tenancy agreements, and land transfers.</p>
+                        <span class="cat-link">Explore Pathway →</span>
+                    </div>
+                </div>
+                <div class="cat-card fade-up delay-3">
+                    <div class="cat-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <div class="cat-content">
+                        <h3>Employment Law</h3>
+                        <p>Unfair dismissals, drafting contracts, workplace injury claims, and terminal dues.</p>
+                        <span class="cat-link">Explore Pathway →</span>
+                    </div>
+                </div>
+                <div class="cat-card fade-up delay-1">
+                    <div class="cat-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    </div>
+                    <div class="cat-content">
+                        <h3>Criminal Defense</h3>
+                        <p>Understanding police bail, bond applications, arrest rights, and court mentions.</p>
+                        <span class="cat-link">Explore Pathway →</span>
+                    </div>
+                </div>
+                <div class="cat-card fade-up delay-2">
+                    <div class="cat-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                    </div>
+                    <div class="cat-content">
+                        <h3>Business Law</h3>
+                        <p>Company registration, NDAs, partnership agreements, and regulatory compliance.</p>
+                        <span class="cat-link">Explore Pathway →</span>
+                    </div>
+                </div>
+                <div class="cat-card fade-up delay-3">
+                    <div class="cat-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    </div>
+                    <div class="cat-content">
+                        <h3>Succession & Wills</h3>
+                        <p>Drafting valid wills, letters of administration, and navigating inheritance disputes.</p>
+                        <span class="cat-link">Explore Pathway →</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-dark" id="trust">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <h2>Built on Integrity & Security</h2>
+                <p>We combine legal expertise with banking-grade technology to protect your information.</p>
+            </div>
+            
+            <div class="trust-grid fade-up delay-2">
+                <div class="trust-item">
+                    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                    <h4>Verified Advocates</h4>
+                    <p>All lawyers on our platform are vetted and in good standing with LSK.</p>
+                </div>
+                <div class="trust-item">
+                    <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>
+                    <h4>End-to-End Encryption</h4>
+                    <p>Your legal documents and case details are stored with strict confidentiality.</p>
+                </div>
+                <div class="trust-item">
+                    <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+                    <h4>M-Pesa Ready</h4>
+                    <p>Seamless, secure, and instant payments through standard Kenyan gateways.</p>
+                </div>
+                <div class="trust-item">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                    <h4>Expert Built</h4>
+                    <p>Designed by top-tier Kenyan legal professionals and seasoned tech engineers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-light" id="pricing">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <h2>Transparent, Predictable Pricing</h2>
+                <p>No hidden fees. Choose the level of legal support you need.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card fade-up delay-1">
+                    <div class="pricing-header">
+                        <h3>Self-Service</h3>
+                        <div class="price">Free</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Basic Legal Information</li>
+                        <li><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Directory Access</li>
+                        <li><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Community Forum</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline" style="color:var(--primary-navy); border-color:var(--primary-navy);">Join Free</a>
+                </div>
+
+                <div class="pricing-card popular fade-up delay-2">
+                    <div class="badge">Most Popular</div>
+                    <div class="pricing-header">
+                        <h3>Guided Pathways</h3>
+                        <div class="price">From KES 500</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Step-by-step issue navigation</li>
+                        <li><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Automated Document Drafts</li>
+                        <li><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Download Court-Ready PDFs</li>
+                        <li><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> One-time M-Pesa Payment</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Start Pathway</a>
+                </div>
+
+                <div class="pricing-card fade-up delay-3">
+                    <div class="pricing-header">
+                        <h3>Consultation</h3>
+                        <div class="price">KES 2,500 <span>/session</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> 45-Minute Video/Audio Call</li>
+                        <li><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Document Review by Advocate</li>
+                        <li><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Actionable Legal Advice</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline" style="color:var(--primary-navy); border-color:var(--primary-navy);">Book Lawyer</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section cta-section" id="cta">
+        <div class="container">
+            <div class="cta-box fade-up">
+                <h2>Start Your Legal Journey Today</h2>
+                <p>Stop guessing. Get the clarity and representation you deserve under Kenyan law.</p>
+                <a href="#services" class="btn btn-primary">Create Your Free Account</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5l-6.5-3.25L12 3.5l6.5 2.75L12 9.5zm-8 2.5v7c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-7l-8 4-8-4z"/>
+                        </svg>
+                        SheriaHub
+                    </div>
+                    <p>Kenya's premier Digital Legal Companion. Democratizing access to justice for every citizen through technology and expert network integration.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#services">Practice Areas</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#">Lawyer Directory</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">For Advocates</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 SheriaHub Ltd. All Rights Reserved. Nairobi, Kenya.</p>
+                <p style="font-size: 0.75rem; max-width: 600px; text-align: right;">
+                    <strong>Disclaimer:</strong> SheriaHub is a legal technology platform, not a law firm. Information provided on this site does not constitute legal advice. Representation is provided by independent verified Advocates.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const mobileToggle = document.getElementById('mobile-toggle');
+            const navLinks = document.getElementById('nav-links');
+            
+            mobileToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                if(navLinks.classList.contains('active')){
+                    mobileToggle.textContent = '✕';
+                } else {
+                    mobileToggle.textContent = '☰';
+                }
+            });
+
+            // Close mobile menu when a link is clicked
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    mobileToggle.textContent = '☰';
+                });
+            });
+
+            // Sticky Header Logic
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // Intersection Observer for Scroll Animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Only animate once
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-up');
+            fadeElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
